@@ -2,6 +2,8 @@
 
 A containerized REST API application for managing orders with role-based access control. Built with FastAPI, SQLAlchemy, and SQLite.
 
+> **Note**: This branch (`azure-deployment`) is configured for Azure Container Apps deployment. For local Docker deployment, see the `main` branch.
+
 ## Features
 
 - **RESTful API** with automatic OpenAPI documentation
@@ -32,18 +34,36 @@ A containerized REST API application for managing orders with role-based access 
 - `GET /` - API information
 - `GET /health` - Health check endpoint
 
-## Quick Start
+## Deployment Options
 
-### Prerequisites
+### Azure Deployment (Recommended for Production)
+
+For deploying to Azure Container Apps, see the comprehensive [Azure Deployment Guide](AZURE_DEPLOYMENT.md).
+
+**Quick Azure Deployment:**
+```bash
+./deploy-azure.sh
+```
+
+This will automatically:
+- Create Azure resources (Resource Group, Container Registry, Container Apps)
+- Build and deploy the application
+- Configure auto-scaling and monitoring
+- Provide the application URL
+
+### Local Docker Deployment (Development)
+
+**Prerequisites:**
 - Docker
 - Docker Compose
 
-### Running with Docker Compose
+**Running Locally:**
 
 1. Clone the repository:
 ```bash
 git clone <repository-url>
 cd rest-api-demo
+git checkout main  # Use main branch for local deployment
 ```
 
 2. Start the application:
@@ -57,7 +77,7 @@ docker-compose up -d
    - Swagger UI: `http://localhost:8000/docs`
    - ReDoc: `http://localhost:8000/redoc`
 
-### Stopping the Application
+**Stopping the Application:**
 
 ```bash
 docker-compose down
